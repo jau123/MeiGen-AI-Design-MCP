@@ -15,4 +15,14 @@ Use the caller's existing MeiGen connection and live tool schemas. Native HTTP a
 - **Nano Banana 3.** When listed, generate a still or send the latest image as a reference for another edit. MCP offers 1K, 2K and 4K raster output. Desktop canvas supports editable layers at 1K or 2K. A complex composition can mix raster objects, paths and editable text. Layer count varies, and shadows follow only where the SVG links them to an object. Address an object by its appearance in the reference image. Layer IDs belong to the canvas document.
 - **8K.** Nano 3’s dedicated upscale operation requires over about 2.1 MP or a longest edge of at least 4,096 px for a direct 8K upscale. The current MCP tools expose no Nano 3 8K operation. Offer an available tier and its quote when the user asks for 8K.
 
+### Nano Banana 3 credits
+
+| Action | 1K | 2K | 4K |
+| --- | ---: | ---: | ---: |
+| Generate or edit a raster image through MCP, per image | 12 | 15 | 28 |
+| Generate an editable layered image or split an existing image in desktop Web, per image | 48 | 60 | — |
+| Apply AI comments to an existing layered image in the desktop canvas, per submission | 32 | 40 | — |
+
+With OAuth, use `preview_generation` to quote the selected resolution and image count before submitting. With a legacy API key, multiply the selected resolution’s `extra_config.pricing` rate from `list_models` by the requested image count. The account balance remains unverified. In the canvas, applying comments to several layers together incurs one charge. Moving, scaling, rotating, adjusting colors, editing an editable text layer, saving and downloading are free.
+
 See [migration](MIGRATION.md) and live server instructions. Historical local composition examples remain in the v3.4.0 Git tag.
