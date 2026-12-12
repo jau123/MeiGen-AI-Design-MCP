@@ -11,7 +11,7 @@ Use the caller's existing MeiGen connection and live tool schemas. Native HTTP a
 
 ## Model choices
 
-- **Midjourney.** Keep the model ID returned by `list_models`. Choose a version from `capabilities.midjourney.versions` and carry the same version, quality and references through `preview_generation` and submission. An explicit `--v` or `--niji` in the prompt takes precedence. A legacy quality-only request keeps version 8.2.
+- **Midjourney.** Keep the model ID returned by `list_models`. Read `capabilities.midjourney.versions` and `defaultVersion` (currently 8.2). An inline `--v`, `--version` or `--niji` takes precedence. If the requested version is unavailable, ask before switching. Keep the same version, quality and references for `preview_generation` and submission. A legacy quality-only request keeps 8.2.
 - **Nano Banana 3.** When listed, generate a still or send the latest image as a reference for another edit. Desktop canvas supports editable layers at 1K or 2K. A complex composition can mix raster objects, paths and editable text. Layer count varies, and shadows follow only where the SVG links them to an object. Address an object by its appearance in the reference image. Layer IDs belong to the canvas document.
 - **8K raster output.** When the model’s `extra_config.resolutions` lists `8K`, pass `resolution: "8K"` to generate an image or edit a reference. Quote `extra_config.pricing["8K"]` per image. MCP does not offer the separate operation for upscaling an existing image to 8K.
 

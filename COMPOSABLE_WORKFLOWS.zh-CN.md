@@ -11,7 +11,7 @@
 
 ## 模型选择
 
-- **Midjourney。** 沿用 `list_models` 返回的型号标识，从 `capabilities.midjourney.versions` 选择版本。调用 `preview_generation` 报价与正式提交时使用同一版本、质量和参考图。提示词中明确写出的 `--v` 或 `--niji` 优先。仅指定旧质量档的请求沿用 8.2。
+- **Midjourney。** 沿用 `list_models` 返回的型号标识，读取 `capabilities.midjourney` 下的可选版本 `versions` 和默认版本 `defaultVersion`（当前为 8.2）。提示词中的 `--v`、`--version` 或 `--niji` 优先。指定版本不可用时，切换前先征得用户同意。`preview_generation` 报价与正式提交时使用同一版本、质量和参考图。仅指定旧质量档的请求沿用 8.2。
 - **Nano Banana 3。** 目录中有此模型时，可生成静态图，也可用最近一次的结果作参考图继续编辑。桌面画布支持 1K、2K 可编辑分层。复杂画面可混合位图、路径和可编辑文字，层数因图而异，阴影能否随动取决于 SVG 中的关联。用参考图中的外观指明修改对象，图层 ID 仅在画布文档内有效。
 - **8K 普通图。** 当前模型的 `extra_config.resolutions` 列出 `8K` 时，用 `resolution: "8K"` 生成普通图或编辑参考图，并从 `extra_config.pricing["8K"]` 读取单价。MCP 暂未提供将已有图片放大到 8K 的专用超分操作。
 
