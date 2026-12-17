@@ -13,10 +13,10 @@ Check `list_models` and `list_skills` without generating. Public discovery prove
 
 ## npm fallback for stdio hosts
 
-The published 4.0.0 bridge requires Node.js 22.19+ (24 recommended):
+The bridge requires Node.js 22.19+ (24 recommended). Check [npm](https://www.npmjs.com/package/meigen) for 4.0.1 before using these examples.
 
 ```json
-{"mcpServers":{"meigen":{"command":"npx","args":["-y","meigen@4.0.0"]}}}
+{"mcpServers":{"meigen":{"command":"npx","args":["-y","meigen@4.0.1"]}}}
 ```
 
 New connections open browser OAuth when needed. The bridge uses the pinned `mcp-remote` dependency; OAuth tokens are managed by that library under `~/.mcp-auth` (or `MCP_REMOTE_CONFIG_DIR`). `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` are passed to the OAuth transport. API-key transport uses Node fetch; proxy behavior is not promised on all supported Node versions. Reconnect after changing environment or credentials.
@@ -27,7 +27,9 @@ BYOK-only configuration stops with migration guidance. No key or credential is s
 
 ## Optional configuration helper
 
-`npx -y meigen@4.0.0 init cursor` (or `vscode`, `claude`) can add a native HTTP entry. It never converts an existing stdio/wrapper/key entry automatically. Existing matching HTTP entries are kept byte-for-byte. Other client settings are preserved and a private backup is made before adding to an existing config. JSONC is not rewritten: edit comments/trailing commas through your host instead.
+If the config file or its directory (`.cursor` or `.vscode`) is a symbolic link or Windows junction, add the remote URL in your client's settings instead of running `init`.
+
+From the project root, run `npx meigen@4.0.1 init cursor` (or replace `cursor` with `vscode` or `claude`) to add a native HTTP entry. Existing stdio, wrapper and key-based connections are never converted automatically. Matching HTTP entries stay byte-for-byte intact. The helper preserves other settings and creates a private backup before adding MeiGen to an existing config. Edit JSONC files in your client to preserve comments and trailing commas.
 
 ## Files, recovery and legacy use
 

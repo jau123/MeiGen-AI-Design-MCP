@@ -1,12 +1,12 @@
 # Migrating to remote MeiGen (4.0)
 
-4.0.0 is published on npm. It is a major-version migration. Native remote connections can already use `https://www.meigen.ai/api/mcp` without waiting for npm.
+Moving from 3.x to 4.x is a major-version migration. Existing native remote connections to `https://www.meigen.ai/api/mcp` require no npm update. For new CLI setup, use the [4.0.1 patch](RELEASE_NOTES_4.0.1.md) once available on npm.
 
 | Existing installation | Action | Account / behavior |
 | --- | --- | --- |
 | Native remote OAuth | Keep it; refresh tools after server updates | No npm dependency |
-| npm with MeiGen API key | Back up config privately; change its pin once to 4.0.0 after publication | Same key; hosted tools; no private-library access |
-| npm without keys | Use native HTTP, or 4.0.0 browser OAuth | Sign in to the intended account |
+| npm with MeiGen API key | Back up config privately and pin meigen@4.0.1 | Same key, hosted tools, no private-library access |
+| npm without keys | Use native HTTP or browser OAuth with meigen@4.0.1 | Sign in to the intended account |
 | npm with BYOK or custom endpoint | Keep `meigen@3.4.0`, or explicitly choose MeiGen OAuth | Never silently redirect provider billing |
 | npm with local files, auto-downloads, preferences, prompt enhancement or `gen` | Keep `meigen@3.4.0` until the caller is adapted | Remote returns URLs; no local file processor |
 | OpenClaw bundle with saved local overrides | Back up and deliberately replace the active override | Bundles cannot rewrite host-owned saved entries |

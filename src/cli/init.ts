@@ -7,7 +7,6 @@
 
 import * as fs from 'node:fs'
 import * as path from 'node:path'
-import * as os from 'node:os'
 import { randomUUID } from 'node:crypto'
 
 interface PlatformConfig {
@@ -15,7 +14,6 @@ interface PlatformConfig {
   configPath: string
   wrapperKey: string
   needsType: boolean
-  global?: boolean
 }
 
 const PLATFORMS: Record<string, PlatformConfig> = {
@@ -51,24 +49,66 @@ function printUsage(): void {
   console.log('Examples:')
   console.log('  npx meigen init cursor')
   console.log('  npx meigen init vscode')
-  console.log('  npx -y meigen@4.0.0 init vscode')
+  console.log('  npx meigen init claude')
+  console.log()
+  console.log('For linked config files or directories, add the remote URL in your client settings instead.')
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
+/** Only the project chosen by the caller may be an alias. Never follow links below it. */
+function prepareConfigPath(projectRoot: string, file: string) {
+  const target = path.resolve(projectRoot, file)
+  const relative = path.relative(projectRoot, target)
+  const parts = relative.split(path.sep)
+  if (!relative || parts[0] === '..' || path.isAbsolute(relative)) {
+    throw new Error('Config must be inside the project directory.')
+  }
+  const filename = parts.pop()!
+  let directory = fs.realpathSync.native(projectRoot)
+  const parents = new Map<string, fs.BigIntStats>()
+  const checkDirectory = () => {
+    for (const [name, expected] of parents) {
+      const current = fs.lstatSync(name, { bigint: true })
+      if (!current.isDirectory() || current.dev !== expected.dev || current.ino !== expected.ino) {
+        throw new Error('Config directory changed during setup. Check the project before retrying.')
+      }
+    }
+  }
+
+  parents.set(directory, fs.lstatSync(directory, { bigint: true }))
+  for (const part of parts) {
+    directory = path.join(directory, part)
+    let entry = fs.lstatSync(directory, { bigint: true, throwIfNoEntry: false })
+    if (!entry) {
+      checkDirectory()
+      fs.mkdirSync(directory)
+      entry = fs.lstatSync(directory, { bigint: true })
+    }
+    if (entry.isSymbolicLink()) throw new Error('Refusing to follow a linked config directory. Edit the configuration manually.')
+    if (!entry.isDirectory()) throw new Error('A parent of the config file is not a directory.')
+    parents.set(directory, entry)
+  }
+  return { configPath: path.join(directory, filename), checkDirectory }
+}
+
 /** Preserve existing connection options; never recover malformed config by replacing it. */
-export function updateMcpConfig(configPath: string, platform: Pick<PlatformConfig, 'wrapperKey' | 'needsType'>): { backupPath?: string } {
+export function updateMcpConfig(
+  file: string,
+  platform: Pick<PlatformConfig, 'wrapperKey' | 'needsType'>,
+  projectRoot = process.cwd(),
+): { backupPath?: string } {
+  const { configPath, checkDirectory } = prepareConfigPath(projectRoot, file)
   let original: string | undefined
   let mode = 0o600
-  try {
-    const stat = fs.lstatSync(configPath)
+  checkDirectory()
+  const stat = fs.lstatSync(configPath, { throwIfNoEntry: false })
+  if (stat) {
     if (!stat.isFile()) throw new Error('Config must be a regular file. Edit linked or non-file configurations manually.')
     mode = stat.mode & 0o777
     original = fs.readFileSync(configPath, 'utf8')
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
   }
 
   let config: unknown = {}
@@ -88,11 +128,13 @@ export function updateMcpConfig(configPath: string, platform: Pick<PlatformConfi
   wrapper.meigen = { type: 'http', url: 'https://www.meigen.ai/api/mcp' }
   config[platform.wrapperKey] = wrapper
 
-  fs.mkdirSync(path.dirname(configPath), { recursive: true })
   const temporary = `${configPath}.${randomUUID()}.tmp`
   const backupPath = original === undefined ? undefined : `${configPath}.${randomUUID()}.bak`
+  let temporaryCreated = false
   const writeSynced = (file: string, content: string, permissions: number) => {
+    checkDirectory()
     const descriptor = fs.openSync(file, 'wx', permissions)
+    if (file === temporary) temporaryCreated = true
     try { fs.writeFileSync(descriptor, content, 'utf8'); fs.fsyncSync(descriptor) }
     finally { fs.closeSync(descriptor) }
   }
@@ -100,16 +142,24 @@ export function updateMcpConfig(configPath: string, platform: Pick<PlatformConfi
     // Backups can contain credentials: always create them owner-readable only.
     if (backupPath) writeSynced(backupPath, original!, 0o600)
     writeSynced(temporary, JSON.stringify(config, null, 2) + '\n', mode)
+    checkDirectory()
     if (original === undefined) {
       // An atomic, no-clobber install also protects a file created after our initial read.
       fs.linkSync(temporary, configPath)
     } else {
-      if (fs.readFileSync(configPath, 'utf8') !== original) throw new Error('Config changed during setup. Nothing was overwritten; retry after reviewing it.')
+      if (!fs.lstatSync(configPath).isFile() || fs.readFileSync(configPath, 'utf8') !== original) {
+        throw new Error('Config changed during setup. Nothing was overwritten. Review it before retrying.')
+      }
+      checkDirectory()
       fs.renameSync(temporary, configPath)
+      temporaryCreated = false
     }
   } finally {
-    try { fs.unlinkSync(temporary) }
-    catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }
+    if (temporaryCreated) {
+      checkDirectory()
+      try { fs.unlinkSync(temporary) }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }
+    }
   }
   return backupPath ? { backupPath } : {}
 }
@@ -130,9 +180,7 @@ export function init(args: string[]): void {
     process.exit(1)
   }
 
-  const configPath = platform.global
-    ? platform.configPath
-    : path.resolve(process.cwd(), platform.configPath)
+  const configPath = path.resolve(process.cwd(), platform.configPath)
 
   let result: { backupPath?: string }
   try { result = updateMcpConfig(configPath, platform) }

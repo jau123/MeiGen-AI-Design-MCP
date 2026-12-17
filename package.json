@@ -1,6 +1,6 @@
 {
   "name": "meigen",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "config": {
     "distributionNpmVersion": "4.0.0",
     "legacyNpmVersion": "3.4.0",
@@ -18,6 +18,7 @@
     "dist/",
     "SETUP.md",
     "SETUP.zh-CN.md",
+    "RELEASE_NOTES_4.0.1.md",
     "RELEASE_NOTES_4.0.0.md",
     "MIGRATION.md"
   ],

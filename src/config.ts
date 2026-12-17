@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { homedir } from 'node:os'
 
 export const REMOTE_URL = 'https://www.meigen.ai/api/mcp'
-export const BRIDGE_VERSION = '4.0.0'
+export const BRIDGE_VERSION = '4.0.1'
 export const LEGACY_VERSION = '3.4.0'
 
 /** Read only the existing config; never migrate or rewrite credentials on startup. */

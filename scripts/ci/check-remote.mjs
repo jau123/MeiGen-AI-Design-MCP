@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
+import pkg from '../../package.json' with { type: 'json' }
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 
 // Read-only live smoke check. No credentials, uploads, generation or registry writes.
-const client = new Client({ name: 'meigen-release-readonly', version: '4.0.0' })
+const client = new Client({ name: 'meigen-release-readonly', version: pkg.version })
 const timeout = setTimeout(() => { console.error('Remote probe timed out.'); process.exit(1) }, 45000)
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL('https://www.meigen.ai/api/mcp')))

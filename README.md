@@ -97,14 +97,14 @@ No Node.js installation or new API key is needed. Keep one MeiGen connection per
 <details>
 <summary><strong>npm bridge — for clients that require stdio</strong></summary>
 
-[meigen@4.0.0](https://www.npmjs.com/package/meigen/v/4.0.0) connects to the same hosted service. Requires **Node.js 22.19+**; Node.js 24 is recommended.
+The bridge connects to the same hosted service and requires **Node.js 22.19+**. Node.js 24 is recommended. Use this example once the 4.0.1 patch is available on [npm](https://www.npmjs.com/package/meigen).
 
 ```json
 {
   "mcpServers": {
     "meigen": {
       "command": "npx",
-      "args": ["-y", "meigen@4.0.0"]
+      "args": ["-y", "meigen@4.0.1"]
     }
   }
 }
@@ -157,7 +157,7 @@ Verify with list_models and list_skills, without uploading or generating.
 
 ## Documentation
 
-- [Client setup & troubleshooting](SETUP.md) · [4.0 release notes](RELEASE_NOTES_4.0.0.md)
+- [Client setup & troubleshooting](SETUP.md) · [4.0.1 release notes](RELEASE_NOTES_4.0.1.md)
 - [Visual Skills guide & examples](SKILLS_API.md) · [Compose image/video workflows](COMPOSABLE_WORKFLOWS.md)
 - [Retired Claude plugin migration](plugin/README.md) · [Maintainer release guide](RELEASING.md)
 

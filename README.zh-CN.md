@@ -97,14 +97,14 @@ https://www.meigen.ai/api/mcp
 <details>
 <summary><strong>npm 连接桥 — 适用于仅支持 stdio 的客户端</strong></summary>
 
-[meigen@4.0.0](https://www.npmjs.com/package/meigen/v/4.0.0) 连接到同一远程服务。需要 **Node.js 22.19+**，推荐 Node.js 24。
+连接桥使用同一远程服务。需要 **Node.js 22.19+**，推荐 Node.js 24。请在 [npm](https://www.npmjs.com/package/meigen) 发布 4.0.1 补丁后使用下方示例。
 
 ```json
 {
   "mcpServers": {
     "meigen": {
       "command": "npx",
-      "args": ["-y", "meigen@4.0.0"]
+      "args": ["-y", "meigen@4.0.1"]
     }
   }
 }
@@ -157,7 +157,7 @@ openclaw plugins install clawhub:meigen-ai-design
 
 ## 文档
 
-- [客户端配置与常见问题](SETUP.zh-CN.md) · [4.0 发布说明](RELEASE_NOTES_4.0.0.md)
+- [客户端配置与常见问题](SETUP.zh-CN.md) · [4.0.1 发布说明](RELEASE_NOTES_4.0.1.md)
 - [视觉 Skills 使用指南与示例](SKILLS_API.md) · [编排图片／视频工作流](COMPOSABLE_WORKFLOWS.zh-CN.md)
 - [旧 Claude 插件迁移](plugin/README.md) · [维护者发布指南](RELEASING.md)
 
