@@ -11,7 +11,7 @@
 
 ## 需要 stdio 的客户端
 
-请在 [npm](https://www.npmjs.com/package/meigen) 发布 4.0.1 后使用 `npx -y meigen@4.0.1`。需要 Node.js 22.19+，推荐 24。命令仍是 `meigen` / `meigen-mcp`，实际工具均来自远程。
+可使用 `npx -y meigen@4.0.1` 启动[已发布的连接桥](https://www.npmjs.com/package/meigen/v/4.0.1)。需要 Node.js 22.19+，推荐 24。命令仍是 `meigen` / `meigen-mcp`，实际工具均来自远程。
 
 新连接按提示在浏览器完成 OAuth。固定版本的 `mcp-remote` 管理登录缓存，默认目录 `~/.mcp-auth`，也可设置 `MCP_REMOTE_CONFIG_DIR`。OAuth 传输支持 `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY`；API Key 通道使用 Node fetch，不保证各 Node 版本都支持代理环境变量。
 

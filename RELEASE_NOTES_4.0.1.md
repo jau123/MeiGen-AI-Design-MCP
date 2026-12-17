@@ -1,5 +1,7 @@
 # MeiGen 4.0.1 — Safer project setup
 
+Published on [npm](https://www.npmjs.com/package/meigen/v/4.0.1) on 2026-12-17.
+
 This patch fixes [issue #23](https://github.com/jau123/MeiGen-AI-Design-MCP/issues/23) in the optional `meigen init` command. Earlier versions could follow a linked configuration directory and update a file outside the project.
 
 - The helper checks project subdirectories before reading the configuration or creating a backup. It stops on symbolic links, Windows junctions and non-directory parents.

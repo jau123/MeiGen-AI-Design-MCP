@@ -13,7 +13,7 @@ Check `list_models` and `list_skills` without generating. Public discovery prove
 
 ## npm fallback for stdio hosts
 
-The bridge requires Node.js 22.19+ (24 recommended). Check [npm](https://www.npmjs.com/package/meigen) for 4.0.1 before using these examples.
+The [4.0.1 bridge](https://www.npmjs.com/package/meigen/v/4.0.1) requires Node.js 22.19+ (24 recommended).
 
 ```json
 {"mcpServers":{"meigen":{"command":"npx","args":["-y","meigen@4.0.1"]}}}

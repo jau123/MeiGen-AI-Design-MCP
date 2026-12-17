@@ -97,7 +97,7 @@ No Node.js installation or new API key is needed. Keep one MeiGen connection per
 <details>
 <summary><strong>npm bridge — for clients that require stdio</strong></summary>
 
-The bridge connects to the same hosted service and requires **Node.js 22.19+**. Node.js 24 is recommended. Use this example once the 4.0.1 patch is available on [npm](https://www.npmjs.com/package/meigen).
+[meigen@4.0.1](https://www.npmjs.com/package/meigen/v/4.0.1) connects to the same hosted service and includes the [`init` security fix](RELEASE_NOTES_4.0.1.md). Requires **Node.js 22.19+**. Node.js 24 is recommended.
 
 ```json
 {

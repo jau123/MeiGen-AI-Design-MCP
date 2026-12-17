@@ -1,6 +1,6 @@
 # Migrating to remote MeiGen (4.0)
 
-Moving from 3.x to 4.x is a major-version migration. Existing native remote connections to `https://www.meigen.ai/api/mcp` require no npm update. For new CLI setup, use the [4.0.1 patch](RELEASE_NOTES_4.0.1.md) once available on npm.
+Moving from 3.x to 4.x is a major-version migration. Existing native remote connections to `https://www.meigen.ai/api/mcp` require no npm update. For new CLI setup, use the [4.0.1 patch](RELEASE_NOTES_4.0.1.md).
 
 | Existing installation | Action | Account / behavior |
 | --- | --- | --- |

@@ -97,7 +97,7 @@ https://www.meigen.ai/api/mcp
 <details>
 <summary><strong>npm 连接桥 — 适用于仅支持 stdio 的客户端</strong></summary>
 
-连接桥使用同一远程服务。需要 **Node.js 22.19+**，推荐 Node.js 24。请在 [npm](https://www.npmjs.com/package/meigen) 发布 4.0.1 补丁后使用下方示例。
+[meigen@4.0.1](https://www.npmjs.com/package/meigen/v/4.0.1) 连接到同一远程服务，已包含 [`init` 安全修复](RELEASE_NOTES_4.0.1.md)。需要 **Node.js 22.19+**，推荐 Node.js 24。
 
 ```json
 {
